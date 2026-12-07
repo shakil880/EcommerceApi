@@ -1,0 +1,43 @@
+@EcommerceApi_HostAddress = http://localhost:5038
+@Token = paste-access-token-here
+
+GET {{EcommerceApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{EcommerceApi_HostAddress}}/api/categories
+Accept: application/json
+
+###
+
+GET {{EcommerceApi_HostAddress}}/api/products?page=1&pageSize=20
+Accept: application/json
+
+###
+
+POST {{EcommerceApi_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Example Customer",
+  "email": "customer@example.com",
+  "password": "ChangeMe123!"
+}
+
+###
+
+GET {{EcommerceApi_HostAddress}}/api/cart
+Authorization: Bearer {{Token}}
+Accept: application/json
+
+###
+
+POST {{EcommerceApi_HostAddress}}/api/orders
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "shippingAddress": "123 Example Street, Example City"
+}
+###
